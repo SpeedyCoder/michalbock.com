@@ -1,40 +1,40 @@
-import { Flex, Heading, IconButton, Link, Menu, Portal } from '@chakra-ui/react'
 import { FaBars } from 'react-icons/fa'
 import { Link as RouterLink } from 'react-router'
-import { ColorModeSwitcher } from './ColorModeSwitcher'
+import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { Link } from '@/components/ui/link'
+import { ThemeSelector } from './ThemeSelector'
 
 export function Navigation() {
   return (
-    <Flex as="nav" h={16} alignItems="center" justifyContent="space-around">
-      <Link asChild>
-        <RouterLink to="/">
-          <Heading as="span" fontSize="20px">
-            MICHALBOCK.COM
-          </Heading>
-        </RouterLink>
+    <nav className="flex h-16 items-center justify-between md:justify-around">
+      <Link asChild className="text-xl font-semibold">
+        <RouterLink to="/">MICHALBOCK.COM</RouterLink>
       </Link>
 
-      <Menu.Root positioning={{ placement: 'bottom-end' }}>
-        <Menu.Trigger asChild>
-          <IconButton aria-label="Options" variant="outline">
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger asChild>
+          <Button aria-label="Options" variant="outline" size="icon">
             <FaBars />
-          </IconButton>
-        </Menu.Trigger>
-        <Portal>
-          <Menu.Positioner>
-            <Menu.Content>
-              <Menu.Item value="posts" asChild>
-                <RouterLink to="/posts">Blog</RouterLink>
-              </Menu.Item>
-              <Menu.Item value="about" asChild>
-                <RouterLink to="/about">About</RouterLink>
-              </Menu.Item>
-              <Menu.Separator />
-              <ColorModeSwitcher />
-            </Menu.Content>
-          </Menu.Positioner>
-        </Portal>
-      </Menu.Root>
-    </Flex>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="min-w-36">
+          <DropdownMenuItem asChild>
+            <RouterLink to="/posts">Blog</RouterLink>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <RouterLink to="/about">About</RouterLink>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <ThemeSelector />
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </nav>
   )
 }

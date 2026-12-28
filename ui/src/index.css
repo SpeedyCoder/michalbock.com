@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --radius: 0.25rem;
+  --background: #ffffff;
+  --foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --popover-shadow: 0 8px 16px rgb(24 24 27 / 0.1), 0 0 1px rgb(24 24 27 / 0.3);
+  --primary: #18181b;
+  --primary-foreground: #ffffff;
+  --accent: #f4f4f5;
+  --accent-foreground: #27272a;
+  --border: #e4e4e7;
+  --ring: #a1a1aa;
+  --link: #3b82f6;
+  --selection: rgb(212 212 216 / 0.8);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #09090b;
+  --foreground: #fafafa;
+  --popover: #111111;
+  --popover-foreground: #fafafa;
+  --popover-shadow: 0 8px 16px rgb(0 0 0 / 0.64), inset 0 0 1px rgb(212 212 216 / 0.3);
+  --primary: #ffffff;
+  --primary-foreground: #09090b;
+  --accent: #18181b;
+  --accent-foreground: #e4e4e7;
+  --border: #27272a;
+  --selection: rgb(63 63 70 / 0.8);
+}
+
+@theme inline {
+  --font-sans: Helvetica, Arial, sans-serif;
+  --text-xl--line-height: 1.875rem;
+  --text-4xl--line-height: 2.75rem;
+  --text-4xl--letter-spacing: -0.025em;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --shadow-popover: var(--popover-shadow);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  ::selection {
+    background-color: var(--selection);
+  }
+}

@@ -1,32 +1,28 @@
-import { Box, Center, Heading, Link, List, Stack, Text } from '@chakra-ui/react'
+import { Link } from '@/components/ui/link'
 import { posts, type Post } from './posts'
 
 export function Posts() {
   return (
-    <Center>
-      <Box>
-        <Heading as="h1" size="4xl" textAlign="left" mt={10} mb={5}>
-          Posts
-        </Heading>
-        <List.Root variant="plain" textAlign="left" gap={{ base: 4, md: 0 }}>
+    <div className="flex justify-center">
+      <div className="w-full text-left md:w-auto">
+        <h1 className="mt-10 mb-5 text-4xl font-semibold">Posts</h1>
+        <ul className="flex flex-col gap-4 md:gap-0">
           {posts.map((post) => (
             <PostLink key={post.url} post={post} />
           ))}
-        </List.Root>
-      </Box>
-    </Center>
+        </ul>
+      </div>
+    </div>
   )
 }
 
 function PostLink({ post }: { post: Post }) {
   return (
-    <List.Item>
-      <Stack flex="1" direction={{ base: 'column', md: 'row' }} justifyContent="space-between" gap={{ base: 0, md: 4 }}>
-        <Text fontSize="xl">{post.date}</Text>
-        <Link href={post.url} fontSize="xl" fontWeight="bold">
-          {post.title}
-        </Link>
-      </Stack>
-    </List.Item>
+    <li className="flex flex-col justify-between text-xl md:flex-row md:gap-4">
+      <span>{post.date}</span>
+      <Link href={post.url} className="font-bold">
+        {post.title}
+      </Link>
+    </li>
   )
 }

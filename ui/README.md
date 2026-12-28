@@ -17,4 +17,7 @@ Merging to `master` deploys the site automatically through
 deploy by hand, sign in once with `npx cf auth login`. Run
 `npx cf deploy --dry-run` to validate a deploy without uploading anything.
 
+Styling uses Tailwind CSS with [shadcn/ui](https://ui.shadcn.com) components in
+`src/components/ui`. Theme colours are defined in `src/index.css`.
+
 Blog posts are listed in `src/components/Posts/posts.ts`.

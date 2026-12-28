@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Personal website of Michal Bock" />
     <title>MichalBock.com</title>
+    <script>
+      // Apply the theme before first paint to avoid a flash. Keep in sync with ThemeProvider in src/main.tsx.
+      ;(() => {
+        let theme = null
+        try {
+          theme = localStorage.getItem('theme')
+        } catch {
+          // Storage can be blocked; fall back to the system preference.
+        }
+        const systemDark = matchMedia('(prefers-color-scheme: dark)').matches
+        if (theme === 'dark' || (theme !== 'light' && systemDark)) document.documentElement.classList.add('dark')
+      })()
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

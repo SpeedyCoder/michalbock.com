@@ -1,20 +1,26 @@
-import {extendTheme, defineStyleConfig} from "@chakra-ui/react"
+import { createSystem, defaultConfig, defineConfig, defineRecipe } from '@chakra-ui/react'
 
-export const linkTheme = defineStyleConfig({
-    baseStyle: {
-        _hover: {
-            textDecoration: 'underline',
-            color: 'blue.500',
-        }
+const linkRecipe = defineRecipe({
+  base: {
+    _hover: {
+      textDecoration: 'underline',
+      color: 'blue.500',
     },
+  },
 })
 
-export const theme = extendTheme({
-    fonts: {
-        heading: `'Lato,Helvetica', sans-serif`,
-        body: `'Lato,Helvetica', sans-serif`,
+const config = defineConfig({
+  theme: {
+    tokens: {
+      fonts: {
+        heading: { value: 'Helvetica, Arial, sans-serif' },
+        body: { value: 'Helvetica, Arial, sans-serif' },
+      },
     },
-    components: {
-        Link: linkTheme,
-    }
+    recipes: {
+      link: linkRecipe,
+    },
+  },
 })
+
+export const system = createSystem(defaultConfig, config)

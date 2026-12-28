@@ -1,23 +1,15 @@
-import * as React from "react"
-import {IconButtonProps, MenuItem, useColorMode, useColorModeValue,} from "@chakra-ui/react"
-import {FaMoon, FaSun} from "react-icons/fa"
+import { Menu } from '@chakra-ui/react'
+import { useTheme } from 'next-themes'
+import { FaMoon, FaSun } from 'react-icons/fa'
 
-type ColorModeSwitcherProps = Omit<IconButtonProps, "aria-label">
+export function ColorModeSwitcher() {
+  const { resolvedTheme, setTheme } = useTheme()
+  const isDark = resolvedTheme === 'dark'
 
-export const ColorModeSwitcher: React.FC<ColorModeSwitcherProps> = (props) => {
-    const {toggleColorMode} = useColorMode()
-    const text = useColorModeValue("Dark", "Light")
-    const SwitchIcon = useColorModeValue(FaMoon, FaSun)
-
-    return (
-        <MenuItem
-            size="md"
-            variant="ghost"
-            color="current"
-            onClick={toggleColorMode}
-            icon={<SwitchIcon/>}
-            aria-label={`Switch to ${text} mode`}
-            {...props}
-        >{`${text} Mode`}</MenuItem>
-    )
+  return (
+    <Menu.Item value="color-mode" onSelect={() => setTheme(isDark ? 'light' : 'dark')}>
+      {isDark ? <FaSun /> : <FaMoon />}
+      {isDark ? 'Light' : 'Dark'} Mode
+    </Menu.Item>
+  )
 }

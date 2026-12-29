@@ -31,9 +31,10 @@ const currentYear = new Date().getFullYear()
     <meta property="og:type" content="website" />
     {!noindex && <meta property="og:url" content={url} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <ThemeScript />
   </head>
-  <body class="mx-auto flex min-h-dvh max-w-3xl flex-col px-5">
+  <body class="mx-auto flex min-h-svh max-w-3xl flex-col px-5">
     <Header path={path} />
     <main class="flex flex-1 flex-col">
       <slot />

@@ -2,9 +2,14 @@
 // Inlined in <head> so that the theme applies before first paint. ThemeToggle uses `window.theme` to change it.
 ---
 
+{/* Colours of the browser's toolbar on mobile. Keep in sync with --background in global.css. */}
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+
 <script is:inline>
   ;(() => {
     const systemDark = matchMedia('(prefers-color-scheme: dark)')
+    const toolbarColors = document.querySelectorAll('meta[name="theme-color"]')
     let current = 'system'
 
     function read() {
@@ -22,6 +27,10 @@
       const root = document.documentElement
       root.classList.add('theme-switching')
       root.dataset.theme = theme
+      for (const [i, scheme] of ['light', 'dark'].entries()) {
+        toolbarColors[i].media =
+          theme === 'system' ? `(prefers-color-scheme: ${scheme})` : theme === scheme ? 'all' : 'not all'
+      }
       // The first frame paints the new theme and the second one can turn transitions back on.
       requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')))
       document.dispatchEvent(new Event('themechange'))

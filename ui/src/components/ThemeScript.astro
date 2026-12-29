@@ -1,0 +1,51 @@
+---
+// Inlined in <head> so that the theme applies before first paint. ThemeToggle uses `window.theme` to change it.
+---
+
+<script is:inline>
+  ;(() => {
+    const systemDark = matchMedia('(prefers-color-scheme: dark)')
+    let current = 'system'
+
+    function read() {
+      try {
+        const stored = localStorage.getItem('theme')
+        return stored === 'light' || stored === 'dark' ? stored : 'system'
+      } catch {
+        // Storage can be blocked; keep the theme picked on this page.
+        return current
+      }
+    }
+
+    function apply(theme) {
+      current = theme
+      const root = document.documentElement
+      root.classList.add('theme-switching')
+      root.dataset.theme = theme
+      // The first frame paints the new theme and the second one can turn transitions back on.
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')))
+      document.dispatchEvent(new Event('themechange'))
+    }
+
+    const refresh = () => apply(read())
+
+    window.theme = {
+      get: () => current,
+      system: () => (systemDark.matches ? 'dark' : 'light'),
+      set(theme) {
+        try {
+          localStorage.setItem('theme', theme)
+        } catch {
+          // The theme still applies to this page.
+        }
+        apply(theme)
+      },
+    }
+
+    refresh()
+    systemDark.addEventListener('change', refresh)
+    // Pick up changes made in other tabs, and on other pages when this one is restored by back/forward navigation.
+    addEventListener('storage', refresh)
+    addEventListener('pageshow', (event) => event.persisted && refresh())
+  })()
+</script>

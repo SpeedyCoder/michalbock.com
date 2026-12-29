@@ -1,7 +1,8 @@
 # michalbock.com UI
 
-React single-page app built with Vite and served by Cloudflare Workers static
-assets. The Worker is configured in `cloudflare.config.ts`.
+Static [Astro](https://astro.build) site served by Cloudflare Workers static
+assets. Astro is configured in `astro.config.ts` and the Worker in
+`cloudflare.config.ts`.
 
 Requires the Node.js version in `.nvmrc`.
 
@@ -17,7 +18,7 @@ Merging to `master` deploys the site automatically through
 deploy by hand, sign in once with `npx cf auth login`. Run
 `npx cf deploy --dry-run` to validate a deploy without uploading anything.
 
-Styling uses Tailwind CSS with [shadcn/ui](https://ui.shadcn.com) components in
-`src/components/ui`. Theme colours are defined in `src/index.css`.
+Pages live in `src/pages` and share `src/layouts/Layout.astro`. Styling uses
+Tailwind CSS, with theme colours defined in `src/styles/global.css`.
 
-Blog posts are listed in `src/components/Posts/posts.ts`.
+Blog posts are listed in `src/data/posts.ts`.

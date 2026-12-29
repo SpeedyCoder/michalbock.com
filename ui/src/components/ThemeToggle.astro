@@ -1,0 +1,39 @@
+---
+import Desktop from '@/icons/desktop.svg'
+import Moon from '@/icons/moon.svg'
+import Sun from '@/icons/sun.svg'
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  aria-label="Change theme"
+  class="flex size-10 cursor-pointer items-center justify-center text-muted hover:bg-accent hover:text-foreground"
+>
+  <Sun aria-hidden="true" class="hidden size-4 [[data-theme=light]_&]:block" />
+  <Moon aria-hidden="true" class="hidden size-4 [[data-theme=dark]_&]:block" />
+  <Desktop aria-hidden="true" class="hidden size-4 [[data-theme=system]_&]:block" />
+</button>
+<noscript><style is:inline>#theme-toggle { display: none }</style></noscript>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#theme-toggle')!
+
+  // Cycle system -> opposite of system -> same as system, so the first click always has a visible effect.
+  function nextTheme(): Theme {
+    const system = window.theme.system()
+    const opposite = system === 'dark' ? 'light' : 'dark'
+    const current = window.theme.get()
+    return current === opposite ? system : current === system ? 'system' : opposite
+  }
+
+  function updateLabel() {
+    const label = `Theme: ${window.theme.get()}. Switch to ${nextTheme()}.`
+    button.ariaLabel = label
+    button.title = label
+  }
+
+  updateLabel()
+  document.addEventListener('themechange', updateLabel)
+  button.addEventListener('click', () => window.theme.set(nextTheme()))
+</script>

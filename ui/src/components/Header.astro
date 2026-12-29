@@ -1,0 +1,31 @@
+---
+import ThemeToggle from './ThemeToggle.astro'
+
+type Props = { path: string }
+
+const { path } = Astro.props
+
+const links = [
+  { href: '/posts', label: 'Blog' },
+  { href: '/about', label: 'About' },
+]
+---
+
+<header class="flex h-20 items-center justify-between gap-4">
+  <a href="/" class="font-semibold tracking-tight hover:text-link sm:text-lg">MICHALBOCK.COM</a>
+
+  <nav aria-label="Main" class="-mr-3 flex items-center sm:gap-2">
+    {
+      links.map(({ href, label }) => (
+        <a
+          href={href}
+          aria-current={path === href ? 'page' : undefined}
+          class="px-3 py-2 text-muted hover:text-foreground underline-offset-8 aria-[current=page]:text-foreground aria-[current=page]:underline"
+        >
+          {label}
+        </a>
+      ))
+    }
+    <ThemeToggle />
+  </nav>
+</header>

@@ -1,0 +1,12 @@
+---
+type Props = { href: string }
+
+const { href } = Astro.props
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="text-link underline decoration-current/30 underline-offset-3 hover:decoration-current"><slot /></a
+>

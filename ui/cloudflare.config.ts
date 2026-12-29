@@ -6,7 +6,7 @@ export default defineConfig({
     compatibilityDate: '2026-12-17',
     domains: ['michalbock.com'],
     assets: {
-      notFoundHandling: 'single-page-application',
+      notFoundHandling: '404-page',
     },
     observability: {
       enabled: true,

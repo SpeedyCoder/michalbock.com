@@ -11,16 +11,20 @@ const links = [
 ]
 ---
 
-<header class="flex h-20 items-center justify-between gap-4">
-  <a href="/" class="font-semibold tracking-tight hover:text-link sm:text-lg">MICHALBOCK.COM</a>
+<header class="flex min-h-16 flex-wrap items-center justify-between gap-x-2 sm:min-h-20">
+  <a
+    href="/"
+    class="flex min-h-11 items-center text-sm font-semibold tracking-tight hover:text-link min-[22.5rem]:text-base sm:text-lg"
+    >MICHALBOCK.COM</a
+  >
 
-  <nav aria-label="Main" class="-mr-3 flex items-center sm:gap-2">
+  <nav aria-label="Main" class="-mr-3.5 flex flex-wrap items-center sm:gap-2">
     {
       links.map(({ href, label }) => (
         <a
           href={href}
           aria-current={path === href ? 'page' : undefined}
-          class="px-3 py-2 text-muted hover:text-foreground underline-offset-8 aria-[current=page]:text-foreground aria-[current=page]:underline"
+          class="flex min-h-11 items-center px-2 text-muted hover:text-foreground underline-offset-8 aria-[current=page]:text-foreground aria-[current=page]:underline min-[22.5rem]:px-3"
         >
           {label}
         </a>

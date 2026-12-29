@@ -1,29 +1,24 @@
 @import 'tailwindcss';
 
-@custom-variant dark (&:is(.dark *));
-
 :root {
-  color-scheme: light;
-  --background: #ffffff;
-  --foreground: #18181b;
-  --muted: #63636b;
-  --accent: #f4f4f5;
-  --border: #e4e4e7;
-  --ring: #a1a1aa;
-  --link: #2563eb;
-  --selection: rgb(212 212 216 / 0.8);
+  /* Follow the system unless ThemeScript.astro sets a theme. */
+  color-scheme: light dark;
+  --background: light-dark(#ffffff, #09090b);
+  --foreground: light-dark(#18181b, #fafafa);
+  --muted: light-dark(#63636b, #a1a1aa);
+  --accent: light-dark(#f4f4f5, #18181b);
+  --border: light-dark(#e4e4e7, #27272a);
+  --ring: #71717a;
+  --link: light-dark(#2563eb, #60a5fa);
+  --selection: light-dark(rgb(212 212 216 / 0.8), rgb(63 63 70 / 0.8));
 }
 
-.dark {
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
   color-scheme: dark;
-  --background: #09090b;
-  --foreground: #fafafa;
-  --muted: #a1a1aa;
-  --accent: #18181b;
-  --border: #27272a;
-  --ring: #71717a;
-  --link: #60a5fa;
-  --selection: rgb(63 63 70 / 0.8);
 }
 
 @theme inline {
@@ -60,6 +55,11 @@
   a,
   button {
     @apply rounded-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
+  }
+
+  /* Set while the theme changes, so that everything switches at once instead of links fading behind the rest. */
+  .theme-switching * {
+    transition: none !important;
   }
 
   ::selection {

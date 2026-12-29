@@ -20,8 +20,10 @@
     function apply(theme) {
       current = theme
       const root = document.documentElement
+      root.classList.add('theme-switching')
       root.dataset.theme = theme
-      root.classList.toggle('dark', theme === 'dark' || (theme === 'system' && systemDark.matches))
+      // The first frame paints the new theme and the second one can turn transitions back on.
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')))
       document.dispatchEvent(new Event('themechange'))
     }
 

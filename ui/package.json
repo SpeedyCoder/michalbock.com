@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "cf dev",
     "build": "astro check && cf build",
-    "lint": "oxlint",
+    "lint": "oxlint --deny-warnings",
     "deploy": "astro check && cf deploy"
   },
   "devDependencies": {
